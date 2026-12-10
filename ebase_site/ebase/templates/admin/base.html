@@ -50,9 +50,13 @@
     {% if not is_popup %}
     <!-- Header -->
     {% block header %}
-      <header id="header">
+      <header id="header"{% if has_permission %} class="winter-admin-header"{% endif %}>
         <div id="branding">
+          {% if has_permission %}
+            <img class="winter-admin-tree" src="{% static 'ebase/img/winter-tree.svg' %}" alt="" width="48" height="56">
+          {% endif %}
           {% block branding %}{% endblock %}
+          {% if not has_permission %}
           <div class="winter-header" aria-hidden="true">
             <img src="{% static 'ebase/img/winter-tree.svg' %}" alt="" width="48" height="56">
             <span class="winter-header__flake" style="--x: 8%; --delay: -2.1s">❄</span>
@@ -72,6 +76,7 @@
             <span class="winter-header__flake" style="--x: 79%; --delay: -0.6s">❄</span>
             <span class="winter-header__flake" style="--x: 90%; --delay: -1.8s">❄</span>
           </div>
+          {% endif %}
         </div>
         {% block usertools %}
         {% if has_permission %}
@@ -150,6 +155,19 @@
     </div>
 </div>
 <!-- END Container -->
+
+{% if has_permission and not is_popup %}
+<div class="winter-snow" aria-hidden="true">
+  <span style="--x: 4%; --delay: -2.4s">&#10052;&#65038;</span>
+  <span style="--x: 17%; --delay: -6.4s">&#10052;&#65038;</span>
+  <span style="--x: 29%; --delay: -3.8s">&#10052;&#65038;</span>
+  <span style="--x: 43%; --delay: -7.8s">&#10052;&#65038;</span>
+  <span style="--x: 57%; --delay: -5.1s">&#10052;&#65038;</span>
+  <span style="--x: 70%; --delay: -1.1s">&#10052;&#65038;</span>
+  <span style="--x: 82%; --delay: -0.3s">&#10052;&#65038;</span>
+  <span style="--x: 94%; --delay: -8.5s">&#10052;&#65038;</span>
+</div>
+{% endif %}
 
 <!-- SVGs -->
 <svg xmlns="http://www.w3.org/2000/svg" class="base-svgs">
