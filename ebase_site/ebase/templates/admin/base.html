@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="{% static "admin/css/nav_sidebar.css" %}">
   <script src="{% static 'admin/js/nav_sidebar.js' %}" defer></script>
 {% endif %}
+<link rel="stylesheet" href="{% static 'ebase/css/winter-header.css' %}">
 {% block extrastyle %}{% endblock %}
 {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% block stylesheet_rtl %}{% static "admin/css/rtl.css" %}{% endblock %}">{% endif %}
 {% block extrahead %}{% endblock %}
@@ -51,7 +52,17 @@
     {% block header %}
       <header id="header">
         <div id="branding">
-        {% block branding %}{% endblock %}
+          {% block branding %}{% endblock %}
+          <div class="winter-header" aria-hidden="true">
+            <img src="{% static 'ebase/img/winter-tree.svg' %}" alt="" width="34" height="40">
+            <span class="winter-header__flake" style="--x: 7%; --delay: -2.1s">❄</span>
+            <span class="winter-header__flake" style="--x: 32%; --delay: -0.5s">❄</span>
+            <span class="winter-header__flake" style="--x: 74%; --delay: -1.3s">❄</span>
+            <span class="winter-header__flake" style="--x: 20%; --delay: -1s">❄</span>
+            <span class="winter-header__flake" style="--x: 43%; --delay: -2.8s">❄</span>
+            <span class="winter-header__flake" style="--x: 62%; --delay: -0.2s">❄</span>
+            <span class="winter-header__flake" style="--x: 85%; --delay: -3.1s">❄</span>
+          </div>
         </div>
         {% block usertools %}
         {% if has_permission %}
