@@ -28,7 +28,9 @@
   <link rel="stylesheet" href="{% static "admin/css/nav_sidebar.css" %}">
   <script src="{% static 'admin/js/nav_sidebar.js' %}" defer></script>
 {% endif %}
+{% if admin_winter_decorations and not is_popup %}
 <link rel="stylesheet" href="{% static 'ebase/css/winter-header.css' %}">
+{% endif %}
 {% block extrastyle %}{% endblock %}
 {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% block stylesheet_rtl %}{% static "admin/css/rtl.css" %}{% endblock %}">{% endif %}
 {% block extrahead %}{% endblock %}
@@ -50,13 +52,13 @@
     {% if not is_popup %}
     <!-- Header -->
     {% block header %}
-      <header id="header"{% if has_permission %} class="winter-admin-header"{% endif %}>
+      <header id="header"{% if admin_winter_decorations and has_permission %} class="winter-admin-header"{% endif %}>
         <div id="branding">
-          {% if has_permission %}
+          {% if admin_winter_decorations and has_permission %}
             <img class="winter-admin-tree" src="{% static 'ebase/img/winter-tree.svg' %}" alt="" width="48" height="56">
           {% endif %}
           {% block branding %}{% endblock %}
-          {% if not has_permission %}
+          {% if admin_winter_decorations and not has_permission %}
           <div class="winter-header" aria-hidden="true">
             <img src="{% static 'ebase/img/winter-tree.svg' %}" alt="" width="48" height="56">
             <span class="winter-header__flake" style="--x: 8%; --delay: -2.1s">❄</span>
@@ -81,6 +83,31 @@
         {% block usertools %}
         {% if has_permission %}
         <div id="user-tools">
+            {% if admin_winter_decorations %}
+            <label class="winter-snow-toggle" title="Снегопад">
+              <input id="winter-snow-toggle" type="checkbox" aria-label="Снегопад" autocomplete="off" checked>
+              <svg viewBox="0 0 28 34" width="28" height="34" aria-hidden="true">
+                <path d="M14 8V5a2 2 0 1 1 2 2" fill="none" stroke="#ffe0a0" stroke-width="1.5"/>
+                <circle cx="14" cy="21" r="11" fill="#b83250" stroke="#ffe0a0" stroke-width="1.2"/>
+                <rect x="10" y="8" width="8" height="4" rx="1" fill="#f2bf68"/>
+                <path d="M4 20q10 8 20 0m-19 5q9 7 18 0" fill="none" stroke="#ffe0a0" stroke-width="1.2"/>
+                <path d="M9 17q1-2 3-2.5" fill="none" stroke="#ffd4de" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </label>
+            <script>
+            (function() {
+              var toggle = document.getElementById('winter-snow-toggle');
+              try {
+                toggle.checked = localStorage.getItem('winter-snow') !== 'off';
+              } catch (e) {}
+              toggle.addEventListener('change', function() {
+                try {
+                  localStorage.setItem('winter-snow', toggle.checked ? 'on' : 'off');
+                } catch (e) {}
+              });
+            })();
+            </script>
+            {% endif %}
             {% block welcome-msg %}
                 {% translate 'Welcome,' %}
                 <strong>{% firstof user.get_short_name user.get_username %}</strong>.
@@ -156,7 +183,7 @@
 </div>
 <!-- END Container -->
 
-{% if has_permission and not is_popup %}
+{% if admin_winter_decorations and has_permission and not is_popup %}
 <div class="winter-snow" aria-hidden="true">
   <span style="--x: 4%; --delay: -2.4s">&#10052;&#65038;</span>
   <span style="--x: 17%; --delay: -6.4s">&#10052;&#65038;</span>
@@ -166,6 +193,18 @@
   <span style="--x: 70%; --delay: -1.1s">&#10052;&#65038;</span>
   <span style="--x: 82%; --delay: -0.3s">&#10052;&#65038;</span>
   <span style="--x: 94%; --delay: -8.5s">&#10052;&#65038;</span>
+  <span style="--x: 11%; --delay: -4.7s">&#10052;&#65038;</span>
+  <span style="--x: 34%; --delay: -0.9s">&#10052;&#65038;</span>
+  <span style="--x: 64%; --delay: -7.2s">&#10052;&#65038;</span>
+  <span style="--x: 88%; --delay: -3.1s">&#10052;&#65038;</span>
+  <span style="--x: 1%; --delay: -6.9s">&#10052;&#65038;</span>
+  <span style="--x: 22%; --delay: -1.7s">&#10052;&#65038;</span>
+  <span style="--x: 38%; --delay: -5.6s">&#10052;&#65038;</span>
+  <span style="--x: 48%; --delay: -8.8s">&#10052;&#65038;</span>
+  <span style="--x: 53%; --delay: -1.9s">&#10052;&#65038;</span>
+  <span style="--x: 75%; --delay: -4.2s">&#10052;&#65038;</span>
+  <span style="--x: 79%; --delay: -8.1s">&#10052;&#65038;</span>
+  <span style="--x: 97%; --delay: -6s">&#10052;&#65038;</span>
 </div>
 {% endif %}
 

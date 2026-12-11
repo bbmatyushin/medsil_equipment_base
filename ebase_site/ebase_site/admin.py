@@ -4,6 +4,7 @@
 `django.contrib.admin.site` во всех приложениях — это `EbaseAdminSite`.
 """
 
+from django.conf import settings
 from django.contrib import admin
 
 from analytics.navigation import admin_app_entry
@@ -37,6 +38,12 @@ class EbaseAdminSite(admin.AdminSite):
 
     Список выводится в боковой панели и на главной странице.
     """
+
+    def each_context(self, request):
+        return {
+            **super().each_context(request),
+            "admin_winter_decorations": settings.ADMIN_WINTER_DECORATIONS,
+        }
 
     def get_app_list(self, request, app_label=None):
         if app_label in (USERS_APP, AUTH_APP):

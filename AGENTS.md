@@ -86,6 +86,7 @@ STATIC_ROOT = ''
 - `DEBUG = True` — по умолчанию включён дебаг!
 - `ALLOWED_HOSTS = []` — заполняется через `.env`.
 - `AUTH_USER_MODEL = "users.CompanyUser"`
+- `ADMIN_WINTER_DECORATIONS` — по умолчанию `True`; задайте `False` в `.env` и перезапустите Django, чтобы убрать всё новогоднее оформление админки и страницы входа. [Инструкция](docs/admin-winter-decorations.md).
 - `STATIC_ROOT` берётся из `.env`, fallback — `BASE_DIR / "staticfiles"`
 - `STATICFILES_STORAGE = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"`
 - `MEDIA_ROOT = BASE_DIR / 'media'`, `MEDIA_URL = 'media/'`

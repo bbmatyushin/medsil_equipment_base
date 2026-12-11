@@ -29,6 +29,8 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+ADMIN_WINTER_DECORATIONS = config("ADMIN_WINTER_DECORATIONS", default=True, cast=bool)
+
 INTERNAL_IPS = ['127.0.0.1',]
 
 

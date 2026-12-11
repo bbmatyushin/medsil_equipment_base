@@ -1,8 +1,21 @@
 #header.winter-admin-header {
     /* Иначе длинный список в .main сжимает шапку в контейнере Django. */
+    position: relative;
     flex-shrink: 0;
     flex-wrap: wrap;
     gap: 8px 16px;
+}
+
+#header.winter-admin-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 48px 5px at 49px 100%, #f4fbff 78%, transparent 100%) 0 0 / 137px 100%,
+        radial-gradient(ellipse 70px 4px at 77px 100%, #d9edf8 80%, transparent 100%) 24px 0 / 181px 100%,
+        linear-gradient(to top, #d9edf8, #d9edf8) bottom / 100% 1px no-repeat;
 }
 
 .winter-admin-header #branding {
@@ -17,6 +30,36 @@
     flex: none;
     width: 48px;
     height: 56px;
+}
+
+.winter-snow-toggle {
+    position: relative;
+    display: none;
+    margin-inline-end: 4px;
+    padding: 3px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.winter-snow-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.winter-snow-toggle svg {
+    display: block;
+    border-radius: 6px;
+}
+
+.winter-snow-toggle input:not(:checked) + svg {
+    filter: grayscale(1);
+}
+
+.winter-snow-toggle input:focus-visible + svg {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .winter-snow {
@@ -44,14 +87,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .winter-snow {
+    .winter-snow-toggle {
+        display: inline-block;
+    }
+
+    body:has(#winter-snow-toggle:checked) .winter-snow {
         display: block;
     }
 }
 
 @keyframes winter-snow-fall {
-    from { transform: translateY(0); }
-    to { transform: translate(8px, calc(100vh + 1em)); }
+    0% { transform: translateY(0); }
+    80% { opacity: 1; }
+    100% {
+        transform: translate(8px, calc(100vh + 1em));
+        transform: translate(8px, calc(100dvh + 1em));
+        opacity: 0;
+    }
 }
 
 @media (max-width: 600px) {
